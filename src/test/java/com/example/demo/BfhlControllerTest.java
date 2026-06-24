@@ -76,4 +76,11 @@ class BfhlControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.operation_code", is(1)));
     }
+
+    @Test
+    void testRootRedirect() throws Exception {
+        mockMvc.perform(get("/"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/bfhl"));
+    }
 }
